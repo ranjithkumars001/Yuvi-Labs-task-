@@ -1,42 +1,79 @@
 import java.util.*;
 
-public class Main {
+class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Random rand = new Random();
 
-        int n = sc.nextInt();
-        String[][] res = new String[n][n];
-        String[] num = new String[10];
-        int idx = 0;
+        Scanner input = new Scanner(System.in);
+        Random random = new Random();
+        int highlightCount = 0;
 
-        for (int i = 2; i <= 20; i += 2) {
-            num[idx] = String.valueOf(i);
-            idx++;
-        }
+        System.out.print("Enter array size(for N*N matrix): ");
+        int size = input.nextInt();
 
-        for (int j = 0; j < n; j++) {
-            for (int s = 0; s < n; s++) {
-                String val = num[rand.nextInt(num.length)];
-                res[j][s] = val;
+        int[][] matrix = new int[size][size];
+
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
+                matrix[row][col] = (random.nextInt(10) + 1) * 2;
             }
         }
 
-        System.out.println(Arrays.deepToString(res));
+        printMatrix(matrix, size);
 
-        String value = sc.next();
-        int count = 0;
+        System.out.println("\nEnter a number to highlight (even 2-20): ");
+        int target = input.nextInt();
+        System.out.println("\n Array with " + target + " highlighted");
 
-        for (int s = 0; s < n; s++) {
-            for (int k = 0; k < n; k++) {
-                if (res[s][k].equals(value)) {
-                    res[s][k] = "[" + value + "]";
-                    count++;
+        System.out.print("    ");
+        for (int i = 0; i < size; i++) System.out.print("  0" + i + " ");
+        System.out.println();
+
+        for (int i = 0; i < size; i++) {
+            System.out.print("    ");
+            for (int k = 0; k < size; k++) System.out.print("+----");
+            System.out.println("+");
+
+            System.out.print(" " + i + "0 |");
+            for (int j = 0; j < size; j++) {
+                int value = matrix[i][j];
+                if (value == target) {
+                    System.out.printf("[%d]|", value);
+                    highlightCount++;
+                } else {
+                    System.out.printf(value >= 10 ? " %d |" : "  %d |", value);
                 }
             }
+            System.out.println();
         }
 
-        System.out.println(Arrays.deepToString(res));
-        System.out.println("the total of " + count);
+        System.out.print("    ");
+        for (int k = 0; k < size; k++) System.out.print("+----");
+        System.out.println("+");
+
+        System.out.println("\n\nNumber of " + target + " appeared " + highlightCount + " time(s)");
+    }
+
+    static void printMatrix(int[][] matrix, int size) {
+        System.out.println("Generated 2D array: ");
+        System.out.print("    ");
+        for (int i = 0; i < size; i++) System.out.print("  0" + i + " ");
+        System.out.println();
+
+        for (int r = 0; r < size; r++) {
+            System.out.print("    ");
+            for (int k = 0; k < size; k++) System.out.print("+----");
+            System.out.println("+");
+
+            System.out.print(" " + r + "0 | ");
+            for (int c = 0; c < size; c++) {
+                int value = matrix[r][c];
+                System.out.print((value >= 10 ? value : " " + value) + " | ");
+            }
+            System.out.println();
+        }
+
+        System.out.print("    ");
+        for (int k = 0; k < size; k++) System.out.print("+----");
+        System.out.println("+");
     }
 }
